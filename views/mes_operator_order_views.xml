@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="mes_operator_order_view_list" model="ir.ui.view">
+        <field name="name">mes.operator.order.view.list</field>
+        <field name="model">mes.operator.order</field>
+        <field name="arch" type="xml">
+            <list string="Operatör Emirleri"
+                  decoration-success="state == 'done'"
+                  decoration-info="state == 'in_progress'"
+                  decoration-muted="state == 'cancelled'">
+                <field name="priority" widget="priority"/>
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="mold_id"/>
+                <field name="operator_id"/>
+                <field name="planned_qty"/>
+                <field name="produced_qty"/>
+                <field name="scheduled_date"/>
+                <field name="state" widget="badge"
+                       decoration-secondary="state == 'draft'"
+                       decoration-info="state == 'confirmed'"
+                       decoration-warning="state == 'in_progress'"
+                       decoration-success="state == 'done'"
+                       decoration-danger="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="mes_operator_order_view_form" model="ir.ui.view">
+        <field name="name">mes.operator.order.view.form</field>
+        <field name="model">mes.operator.order</field>
+        <field name="arch" type="xml">
+            <form string="Operatör Emri">
+                <header>
+                    <button name="action_confirm" string="Onayla"
+                            type="object" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_start" string="Başlat"
+                            type="object" class="btn-primary"
+                            invisible="state != 'confirmed'"/>
+                    <button name="action_done" string="Tamamla"
+                            type="object" class="btn-success"
+                            invisible="state != 'in_progress'"/>
+                    <button name="action_cancel" string="İptal Et"
+                            type="object" class="btn-danger"
+                            invisible="state in ('done', 'cancelled')"/>
+                    <button name="action_reset_draft" string="Taslağa Al"
+                            type="object"
+                            invisible="state not in ('confirmed', 'cancelled')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,confirmed,in_progress,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="priority" widget="priority" class="me-3"/>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Üretim Bilgileri">
+                            <field name="product_id"/>
+                            <field name="mold_id"/>
+                            <field name="workcenter"/>
+                            <field name="operator_id"/>
+                        </group>
+                        <group string="Miktar ve Tarih">
+                            <field name="planned_qty"/>
+                            <field name="uom_id" readonly="1"/>
+                            <field name="produced_qty"/>
+                            <field name="scrap_qty"/>
+                            <field name="scheduled_date"/>
+                            <field name="start_date" readonly="1"/>
+                            <field name="end_date" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Performans" invisible="state not in ('in_progress', 'done')">
+                        <field name="total_downtime"/>
+                        <field name="efficiency" widget="percentage"/>
+                    </group>
+                    <notebook>
+                        <page string="Duruşlar" name="downtimes">
+                            <field name="downtime_ids">
+                                <list editable="bottom">
+                                    <field name="downtime_definition_id"/>
+                                    <field name="start_time"/>
+                                    <field name="end_time"/>
+                                    <field name="duration" readonly="1"/>
+                                    <field name="note"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Uygunsuzluklar" name="nonconformities">
+                            <field name="nonconformity_ids">
+                                <list editable="bottom">
+                                    <field name="nonconformity_definition_id"/>
+                                    <field name="qty"/>
+                                    <field name="note"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notlar" name="notes">
+                            <field name="note" placeholder="Operatör notları..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="mes_operator_order_view_search" model="ir.ui.view">
+        <field name="name">mes.operator.order.view.search</field>
+        <field name="model">mes.operator.order</field>
+        <field name="arch" type="xml">
+            <search string="Operatör Emri Ara">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="operator_id"/>
+                <separator/>
+                <filter string="Taslak" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Onaylandı" name="confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter string="Devam Ediyor" name="in_progress" domain="[('state', '=', 'in_progress')]"/>
+                <filter string="Tamamlandı" name="done" domain="[('state', '=', 'done')]"/>
+                <filter string="İptal" name="cancelled" domain="[('state', '=', 'cancelled')]"/>
+                <separator/>
+                <filter string="Bugün" name="today"
+                        domain="[('scheduled_date', '&gt;=', datetime.datetime.combine(context_today(), datetime.time(0,0,0))),
+                                 ('scheduled_date', '&lt;=', datetime.datetime.combine(context_today(), datetime.time(23,59,59)))]"/>
+                <group expand="0" string="Grupla">
+                    <filter string="Ürüne Göre" name="group_product" context="{'group_by': 'product_id'}"/>
+                    <filter string="Operatöre Göre" name="group_operator" context="{'group_by': 'operator_id'}"/>
+                    <filter string="Duruma Göre" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Tarihe Göre" name="group_date" context="{'group_by': 'scheduled_date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="mes_operator_order_action" model="ir.actions.act_window">
+        <field name="name">Operatör Emirleri</field>
+        <field name="res_model">mes.operator.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_in_progress': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                İlk operatör emrini oluşturun!
+            </p>
+        </field>
+    </record>
+
+</odoo>

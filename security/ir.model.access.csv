@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mes_product_user,mes.product user,model_mes_product,,1,1,1,1
+access_mes_mold_user,mes.mold user,model_mes_mold,,1,1,1,1
+access_mes_fault_definition_user,mes.fault.definition user,model_mes_fault_definition,,1,1,1,1
+access_mes_downtime_definition_user,mes.downtime.definition user,model_mes_downtime_definition,,1,1,1,1
+access_mes_nonconformity_definition_user,mes.nonconformity.definition user,model_mes_nonconformity_definition,,1,1,1,1
+access_mes_operator_order_user,mes.operator.order user,model_mes_operator_order,,1,1,1,1
+access_mes_operator_order_downtime_user,mes.operator.order.downtime user,model_mes_operator_order_downtime,,1,1,1,1
+access_mes_operator_order_nonconformity_user,mes.operator.order.nonconformity user,model_mes_operator_order_nonconformity,,1,1,1,1

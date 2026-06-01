@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="mes_product_view_list" model="ir.ui.view">
+        <field name="name">mes.product.view.list</field>
+        <field name="model">mes.product</field>
+        <field name="arch" type="xml">
+            <list string="Ürünler" decoration-muted="not active">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="uom_id"/>
+                <field name="mold_count"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="mes_product_view_form" model="ir.ui.view">
+        <field name="name">mes.product.view.form</field>
+        <field name="model">mes.product</field>
+        <field name="arch" type="xml">
+            <form string="Ürün">
+                <header/>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_molds"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-cogs">
+                            <field name="mold_count" widget="statinfo" string="Kalıplar"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Arşivlendi" bg_color="bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Ürün Adı"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="uom_id"/>
+                        </group>
+                        <group>
+                            <field name="product_tmpl_id"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Açıklama" name="description">
+                            <field name="description" placeholder="Ürün açıklaması..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="mes_product_view_search" model="ir.ui.view">
+        <field name="name">mes.product.view.search</field>
+        <field name="model">mes.product</field>
+        <field name="arch" type="xml">
+            <search string="Ürün Ara">
+                <field name="name"/>
+                <field name="code"/>
+                <filter string="Aktif" name="active" domain="[('active', '=', True)]"/>
+                <filter string="Arşiv" name="archived" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Grupla">
+                    <filter string="Birim" name="group_uom" context="{'group_by': 'uom_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="mes_product_action" model="ir.actions.act_window">
+        <field name="name">Ürünler</field>
+        <field name="res_model">mes.product</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                İlk ürününüzü oluşturun!
+            </p>
+        </field>
+    </record>
+
+</odoo>

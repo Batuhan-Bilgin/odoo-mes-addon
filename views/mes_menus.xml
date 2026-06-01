@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Ana MES Menüsü -->
+    <menuitem id="mes_root_menu"
+              name="MES"
+              sequence="50"
+              web_icon="mes_addon,static/description/icon.png"/>
+
+    <!-- Ana Veriler -->
+    <menuitem id="mes_master_data_menu"
+              name="Ana Veriler"
+              parent="mes_root_menu"
+              sequence="10"/>
+
+    <menuitem id="mes_product_menu"
+              name="Ürünler"
+              parent="mes_master_data_menu"
+              action="mes_product_action"
+              sequence="10"/>
+
+    <!-- Kalıp Yönetimi -->
+    <menuitem id="mes_mold_management_menu"
+              name="Kalıp Yönetimi"
+              parent="mes_root_menu"
+              sequence="20"/>
+
+    <menuitem id="mes_mold_menu"
+              name="Kalıplar"
+              parent="mes_mold_management_menu"
+              action="mes_mold_action"
+              sequence="10"/>
+
+    <!-- Kalite Parametreleri -->
+    <menuitem id="mes_quality_menu"
+              name="Kalite Parametreleri"
+              parent="mes_root_menu"
+              sequence="30"/>
+
+    <menuitem id="mes_fault_definition_menu"
+              name="Arıza Tanımları"
+              parent="mes_quality_menu"
+              action="mes_fault_definition_action"
+              sequence="10"/>
+
+    <menuitem id="mes_downtime_definition_menu"
+              name="Duruş Tanımları"
+              parent="mes_quality_menu"
+              action="mes_downtime_definition_action"
+              sequence="20"/>
+
+    <menuitem id="mes_nonconformity_definition_menu"
+              name="Uygunsuzluk Tanımları"
+              parent="mes_quality_menu"
+              action="mes_nonconformity_definition_action"
+              sequence="30"/>
+
+    <!-- Operasyon -->
+    <menuitem id="mes_operation_menu"
+              name="Operasyon"
+              parent="mes_root_menu"
+              sequence="40"/>
+
+    <menuitem id="mes_operator_order_menu"
+              name="Operatör Emirleri"
+              parent="mes_operation_menu"
+              action="mes_operator_order_action"
+              sequence="10"/>
+
+</odoo>

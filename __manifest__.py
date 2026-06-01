@@ -26,4 +26,5 @@
     'installable': True,
     'application': True,
     'license': 'LGPL-3',
+    'test_tags': 'mes',
 }
